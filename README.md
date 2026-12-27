@@ -31,6 +31,27 @@ Open http://127.0.0.1:8000. Drop in a photo, or use the sample cardigan.
   upload yet.
 - There is no login or rate limit. Add a rate limit before putting it online.
 
+## The pattern library
+
+Patterns and photos live on your computer, in `library/`: one SQLite file and one
+folder of original photos. Git ignores it, so photos never end up in the repo.
+
+```bash
+knitsearch source "Sample sweaters" --evidence "Drawn for this project" --allow photos training instructions
+knitsearch import sample_data --source "Sample sweaters"
+knitsearch library                     # what's stored, and what each source allows
+knitsearch export library-export       # a folder the app can read
+knitsearch serve --data library-export
+```
+
+- Each source lists what its owner allows: `photos`, `training`, `instructions`.
+  With none, only facts and links are saved, and the rest is skipped.
+- To withdraw a permission, run `source` again without it. That deletes what it
+  covered. `knitsearch forget "Name"` deletes everything from a source.
+- `import` reads a folder with the `patterns.csv` described under "Using real data",
+  plus an optional `instructions` column. Importing again updates patterns.
+- `export --training` includes only sources that allow training.
+
 ## The live site
 
 GitHub Pages can't run Python, so the live site runs the `edges` model in the
@@ -119,6 +140,7 @@ patterns rather than copying their instructions.
 | `search.py` | Cosine nearest-neighbour search |
 | `metrics.py` | Recall, NDCG, confidence intervals |
 | `evaluate.py` | Benchmark table and the hand-labelling list |
+| `library.py` | Stores patterns, photos and permissions |
 | `web/app.py` | Web server: uploads, search, saved answers |
 | `web/export.py` | Builds the static site for GitHub Pages |
 | `web/static/` | The three screens and the animated yarn title |

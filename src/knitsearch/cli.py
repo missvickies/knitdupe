@@ -1,4 +1,6 @@
-"""Command line: knitsearch serve | synth | eval | search | pool | answers | site"""
+"""Command line: knitsearch serve | synth | eval | search | pool | answers | site
+
+Pattern library: knitsearch source | import | library | export | forget"""
 
 import argparse
 from pathlib import Path
@@ -7,10 +9,37 @@ from PIL import Image
 
 from .embed import EMBEDDERS, load
 from .evaluate import evaluate, pool, read
+from .library import PERMISSIONS, Library, LibraryError
 from .search import rank
 from .synthetic import generate
 
 OFFLINE = ["random", "color", "edges"]
+
+
+def run_library(a):
+    library = Library(a.library)
+    try:
+        if a.command == "source":
+            library.set_source(a.name, a.evidence, a.allow)
+            print(f"{a.name}: may store {', '.join(['facts and links', *a.allow])}")
+        elif a.command == "import":
+            n = library.import_folder(a.folder, a.source)
+            print(f"Saved {n['patterns']} patterns, {n['photos']} photos, {n['instructions']} instructions")
+            for kind in ("photos", "instructions"):
+                if n[f"skipped_{kind}"]:
+                    print(f"Skipped {n[f'skipped_{kind}']} {kind}: {a.source} doesn't allow storing them")
+        elif a.command == "export":
+            print(f"Wrote {library.export(a.out, a.training)} patterns to {a.out}")
+        elif a.command == "forget":
+            library.remove_source(a.name)
+            print(f"Deleted {a.name} and everything from it")
+        else:
+            for s in library.sources():
+                allowed = [p for p in PERMISSIONS if s[f"may_{p}"]]
+                print(f"{s['name']}: {s['patterns']} patterns, {s['photos']} photos, {s['instructions']} instructions"
+                      f"\n  allows: {', '.join(allowed) or 'facts and links only'}\n  evidence: {s['evidence']}")
+    finally:
+        library.close()
 
 
 def main(argv=None):
@@ -61,7 +90,35 @@ def main(argv=None):
     p.add_argument("--data", default="sample_data")
     p.add_argument("--out", default="site")
 
+    def library_command(name, help):
+        p = sub.add_parser(name, help=help)
+        p.add_argument("--library", default="library", help="folder the library lives in")
+        return p
+
+    p = library_command("source", "add a pattern source, or change what it allows")
+    p.add_argument("name")
+    p.add_argument("--evidence", required=True, help="where permission came from: licence link, email date")
+    p.add_argument("--allow", nargs="*", choices=PERMISSIONS, default=[])
+
+    p = library_command("import", "load a folder with patterns.csv and photos")
+    p.add_argument("folder")
+    p.add_argument("--source", required=True)
+
+    library_command("library", "list sources, permissions and counts")
+
+    p = library_command("export", "write a data folder for serve, site or eval")
+    p.add_argument("out")
+    p.add_argument("--training", action="store_true", help="only sources that allow training")
+
+    p = library_command("forget", "delete a source and everything from it")
+    p.add_argument("name")
+
     a = parser.parse_args(argv)
+    if a.command in ("source", "import", "library", "export", "forget"):
+        try:
+            return run_library(a)
+        except LibraryError as e:
+            raise SystemExit(str(e)) from e
     if a.command == "serve":
         try:
             import uvicorn
