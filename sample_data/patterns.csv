@@ -1,0 +1,41 @@
+id,image,title,designer,source,url,level,techniques,texture,garment,neckline,length
+p000,images/p000.webp,Plain V-neck cardigan,,,,Beginner friendly,Stockinette|Button band,stockinette,cardigan,v-neck,regular
+p001,images/p001.webp,"Plain V-neck cardigan, cropped",,,,Beginner friendly,Stockinette|Button band,stockinette,cardigan,v-neck,cropped
+p002,images/p002.webp,Plain crew pullover,,,,Beginner friendly,Stockinette|Knit in the round,stockinette,pullover,crew,regular
+p003,images/p003.webp,"Plain crew pullover, cropped",,,,Beginner friendly,Stockinette|Knit in the round,stockinette,pullover,crew,cropped
+p004,images/p004.webp,Plain V-neck pullover,,,,Beginner friendly,Stockinette|Knit in the round,stockinette,pullover,v-neck,regular
+p005,images/p005.webp,"Plain V-neck pullover, cropped",,,,Beginner friendly,Stockinette|Knit in the round,stockinette,pullover,v-neck,cropped
+p006,images/p006.webp,Plain turtleneck pullover,,,,Beginner friendly,Stockinette|Knit in the round,stockinette,pullover,turtleneck,regular
+p007,images/p007.webp,"Plain turtleneck pullover, cropped",,,,Beginner friendly,Stockinette|Knit in the round,stockinette,pullover,turtleneck,cropped
+p008,images/p008.webp,Ribbed V-neck cardigan,,,,Beginner friendly,Ribbing|Button band,rib,cardigan,v-neck,regular
+p009,images/p009.webp,"Ribbed V-neck cardigan, cropped",,,,Beginner friendly,Ribbing|Button band,rib,cardigan,v-neck,cropped
+p010,images/p010.webp,Ribbed crew pullover,,,,Beginner friendly,Ribbing|Knit in the round,rib,pullover,crew,regular
+p011,images/p011.webp,"Ribbed crew pullover, cropped",,,,Beginner friendly,Ribbing|Knit in the round,rib,pullover,crew,cropped
+p012,images/p012.webp,Ribbed V-neck pullover,,,,Beginner friendly,Ribbing|Knit in the round,rib,pullover,v-neck,regular
+p013,images/p013.webp,"Ribbed V-neck pullover, cropped",,,,Beginner friendly,Ribbing|Knit in the round,rib,pullover,v-neck,cropped
+p014,images/p014.webp,Ribbed turtleneck pullover,,,,Beginner friendly,Ribbing|Knit in the round,rib,pullover,turtleneck,regular
+p015,images/p015.webp,"Ribbed turtleneck pullover, cropped",,,,Beginner friendly,Ribbing|Knit in the round,rib,pullover,turtleneck,cropped
+p016,images/p016.webp,Cabled V-neck cardigan,,,,Medium,Cables|Button band,cable,cardigan,v-neck,regular
+p017,images/p017.webp,"Cabled V-neck cardigan, cropped",,,,Medium,Cables|Button band,cable,cardigan,v-neck,cropped
+p018,images/p018.webp,Cabled crew pullover,,,,Medium,Cables|Knit in the round,cable,pullover,crew,regular
+p019,images/p019.webp,"Cabled crew pullover, cropped",,,,Medium,Cables|Knit in the round,cable,pullover,crew,cropped
+p020,images/p020.webp,Cabled V-neck pullover,,,,Medium,Cables|Knit in the round,cable,pullover,v-neck,regular
+p021,images/p021.webp,"Cabled V-neck pullover, cropped",,,,Medium,Cables|Knit in the round,cable,pullover,v-neck,cropped
+p022,images/p022.webp,Cabled turtleneck pullover,,,,Medium,Cables|Knit in the round,cable,pullover,turtleneck,regular
+p023,images/p023.webp,"Cabled turtleneck pullover, cropped",,,,Medium,Cables|Knit in the round,cable,pullover,turtleneck,cropped
+p024,images/p024.webp,Colorwork V-neck cardigan,,,,Hard,Stranded colorwork|Button band,colorwork,cardigan,v-neck,regular
+p025,images/p025.webp,"Colorwork V-neck cardigan, cropped",,,,Hard,Stranded colorwork|Button band,colorwork,cardigan,v-neck,cropped
+p026,images/p026.webp,Colorwork crew pullover,,,,Hard,Stranded colorwork|German short rows,colorwork,pullover,crew,regular
+p027,images/p027.webp,"Colorwork crew pullover, cropped",,,,Hard,Stranded colorwork|German short rows,colorwork,pullover,crew,cropped
+p028,images/p028.webp,Colorwork V-neck pullover,,,,Hard,Stranded colorwork|German short rows,colorwork,pullover,v-neck,regular
+p029,images/p029.webp,"Colorwork V-neck pullover, cropped",,,,Hard,Stranded colorwork|German short rows,colorwork,pullover,v-neck,cropped
+p030,images/p030.webp,Colorwork turtleneck pullover,,,,Hard,Stranded colorwork|German short rows,colorwork,pullover,turtleneck,regular
+p031,images/p031.webp,"Colorwork turtleneck pullover, cropped",,,,Hard,Stranded colorwork|German short rows,colorwork,pullover,turtleneck,cropped
+p032,images/p032.webp,Lace V-neck cardigan,,,,Hard,Lace|Button band,lace,cardigan,v-neck,regular
+p033,images/p033.webp,"Lace V-neck cardigan, cropped",,,,Hard,Lace|Button band,lace,cardigan,v-neck,cropped
+p034,images/p034.webp,Lace crew pullover,,,,Hard,Lace|German short rows,lace,pullover,crew,regular
+p035,images/p035.webp,"Lace crew pullover, cropped",,,,Hard,Lace|German short rows,lace,pullover,crew,cropped
+p036,images/p036.webp,Lace V-neck pullover,,,,Hard,Lace|German short rows,lace,pullover,v-neck,regular
+p037,images/p037.webp,"Lace V-neck pullover, cropped",,,,Hard,Lace|German short rows,lace,pullover,v-neck,cropped
+p038,images/p038.webp,Lace turtleneck pullover,,,,Hard,Lace|German short rows,lace,pullover,turtleneck,regular
+p039,images/p039.webp,"Lace turtleneck pullover, cropped",,,,Hard,Lace|German short rows,lace,pullover,turtleneck,cropped

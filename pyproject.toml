@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knitsearch"
+version = "0.1.0"
+description = "Find free knitting patterns that look like a photo"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "pillow", "scikit-learn"]
+
+[project.optional-dependencies]
+clip = ["torch", "open_clip_torch"]
+web = ["fastapi", "uvicorn", "python-multipart"]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+knitsearch = "knitsearch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"knitsearch.web" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
